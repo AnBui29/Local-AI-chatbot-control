@@ -25,6 +25,7 @@ ai_providers.json
 .codebase-memory/
 go/bin/
 go/cp-worker.exe
+/tools/go-toolchain/
 *.exe
 *.dll
 node_modules/

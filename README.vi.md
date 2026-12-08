@@ -61,13 +61,12 @@ Frontend được Go control plane phục vụ trực tiếp; không cần bư�
 Môi trường khuyến nghị:
 
 - Windows 10/11 x64
-- Go 1.27.2 trở lên để build backend (xem `go/go.mod`)
 - Python 3.12 trở lên, có Tkinter
 - Node.js 20 trở lên cho connector Zalo (đã kiểm tra với Node 24)
 - GOWA tại `tools/gowa/gowa.exe` nếu dùng WhatsApp
 - Tùy chọn: `cloudflared` nếu cần webhook HTTPS công khai
 
-Go control plane không cần cài SQLite riêng. Database được tạo tự động trong `data/`.
+Trên Windows, lần đầu chạy, launcher Python sẽ tải Go chính chủ vào thư mục dự án nếu máy chưa có Go phù hợp, xác minh SHA-256 rồi tự build backend và worker. Cần internet để tải Go và các dependency Go. Có thể cài Go 1.27.2 trở lên riêng để launcher dùng lại. Go control plane không cần cài SQLite riêng; database được tạo tự động trong `data/`.
 
 ---
 
@@ -86,7 +85,9 @@ CONTROL_PLANE_HOST=127.0.0.1
 CONTROL_PLANE_PORT=3000
 ```
 
-### 2. Build backend Go
+### 2. Build backend Go (tùy chọn)
+
+Launcher sẽ tự build backend khi bật web lần đầu. Nếu muốn build thủ công:
 
 ```powershell
 cd go

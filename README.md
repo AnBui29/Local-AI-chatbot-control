@@ -61,13 +61,12 @@ The frontend is served directly by the Go control plane. There is no separate fr
 Recommended environment:
 
 - Windows 10/11 x64
-- Go 1.27.2 or newer to build the backend (see `go/go.mod`)
 - Python 3.12 or newer with Tkinter
 - Node.js 20 or newer for the Zalo connector (tested with Node 24)
 - GOWA binary at `tools/gowa/gowa.exe` for WhatsApp
 - Optional: `cloudflared` for public HTTPS webhooks
 
-The Go control plane does not need a separate SQLite installation. The database is created automatically in `data/`.
+On Windows, the first launch downloads the official Go toolchain into the project folder when needed, verifies its SHA-256 checksum, and builds the backend and worker automatically. Internet access is required for this first setup and for downloading Go dependencies. Go 1.27.2 or newer can also be installed separately and reused by the launcher. The Go control plane does not need a separate SQLite installation; the database is created automatically in `data/`.
 
 ---
 
@@ -86,7 +85,9 @@ CONTROL_PLANE_HOST=127.0.0.1
 CONTROL_PLANE_PORT=3000
 ```
 
-### 2. Build the Go backend
+### 2. Build the Go backend (optional)
+
+The launcher builds the backend automatically the first time you start it. To build manually instead:
 
 ```powershell
 cd go

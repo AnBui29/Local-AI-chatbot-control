@@ -12,8 +12,12 @@ web, bấm "Tắt web" mới dừng. Log ghi ra ``data/logs/web.log``.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
+import platform
+import re
 import signal
+import shutil
 import socket
 import subprocess
 import sys
@@ -22,6 +26,8 @@ import time
 import tkinter as tk
 import urllib.error
 import urllib.request
+import webbrowser
+import zipfile
 from pathlib import Path
 
 for _stream in (sys.stdout, sys.stderr):
@@ -35,6 +41,11 @@ PID_FILE = ROOT / "data" / "control_plane.pid"
 LOG_DIR = ROOT / "data" / "logs"
 WEB_LOG = LOG_DIR / "web.log"
 DEFAULT_PORT = 3000
+GO_VERSION = "1.27.4"
+GO_WINDOWS_ARCHIVES = {
+    "AMD64": ("amd64", "178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e"),
+    "ARM64": ("arm64", "9e7a72565792b8ab370b37ac9ac109799237abacb39ff2f541c438b963c0cc64"),
+}
 POLL_MS = 2000
 # The API probe is rate-limited per IP. Probing every 2 s (30 req/min) from
 # this window plus the dashboard's own calls produced 429s and a false
@@ -189,6 +200,140 @@ def _api_ok(port: int) -> bool:
         return False
 
 
+def _launcher_log(message: str) -> None:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    with open(WEB_LOG, "a", encoding="utf-8") as handle:
+        handle.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {message}\n")
+
+
+def _go_version(go_binary: Path) -> tuple[int, int, int] | None:
+    try:
+        result = subprocess.run(
+            [str(go_binary), "version"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=True,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    version = re.search(r"\bgo(\d+)\.(\d+)\.(\d+)\b", result.stdout)
+    return tuple(map(int, version.groups())) if version else None
+
+
+def _ensure_go() -> Path | None:
+    required = (1, 27, 2)
+    bundled_go = ROOT / "tools" / "go-toolchain" / "go" / "bin" / _expected_image("go")
+    candidates = [bundled_go]
+    system_go = shutil.which("go")
+    if system_go:
+        candidates.append(Path(system_go))
+    for candidate in candidates:
+        version = _go_version(candidate)
+        if version and version >= required:
+            _launcher_log(f"Dùng Go {'.'.join(map(str, version))}: {candidate}")
+            return candidate
+
+    if os.name != "nt":
+        _launcher_log("Cần Go 1.27.2 trở lên. Hãy cài Go rồi chạy lại launcher.")
+        return None
+
+    archive_info = GO_WINDOWS_ARCHIVES.get(platform.machine().upper())
+    if archive_info is None:
+        _launcher_log(f"Chưa hỗ trợ tự cài Go cho kiến trúc {platform.machine()}.")
+        return None
+
+    arch, expected_sha256 = archive_info
+    archive_name = f"go{GO_VERSION}.windows-{arch}.zip"
+    download_dir = ROOT / "tools" / "go-toolchain"
+    archive_path = download_dir / archive_name
+    download_dir.mkdir(parents=True, exist_ok=True)
+    url = f"https://go.dev/dl/{archive_name}"
+    _launcher_log(f"Đang tải Go {GO_VERSION} từ go.dev; dung lượng khoảng 80 MB.")
+    digest = hashlib.sha256()
+    downloaded = 0
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "BotControlPlaneLauncher/1.0"})
+        with urllib.request.urlopen(request, timeout=60) as response, open(archive_path, "wb") as output:
+            while chunk := response.read(1024 * 1024):
+                output.write(chunk)
+                digest.update(chunk)
+                downloaded += len(chunk)
+                if downloaded % (10 * 1024 * 1024) < len(chunk):
+                    _launcher_log(f"Đã tải {downloaded // (1024 * 1024)} MB Go.")
+    except (OSError, urllib.error.URLError) as exc:
+        archive_path.unlink(missing_ok=True)
+        _launcher_log(f"Không tải được Go: {exc}")
+        return None
+
+    if digest.hexdigest() != expected_sha256:
+        archive_path.unlink(missing_ok=True)
+        _launcher_log("Tệp Go tải về không khớp SHA-256 chính chủ; đã hủy cài đặt.")
+        return None
+
+    try:
+        with zipfile.ZipFile(archive_path) as archive:
+            root = download_dir.resolve()
+            for entry in archive.infolist():
+                destination = (root / entry.filename).resolve()
+                if not destination.is_relative_to(root):
+                    raise ValueError("Đường dẫn không an toàn trong gói Go")
+            archive.extractall(download_dir)
+    except (OSError, ValueError, zipfile.BadZipFile) as exc:
+        shutil.rmtree(download_dir / "go", ignore_errors=True)
+        _launcher_log(f"Không giải nén được Go: {exc}")
+        return None
+    finally:
+        archive_path.unlink(missing_ok=True)
+
+    version = _go_version(bundled_go)
+    if not version or version < required:
+        _launcher_log("Go tải về không chạy được hoặc phiên bản không đáp ứng yêu cầu.")
+        return None
+    _launcher_log(f"Đã cài Go {'.'.join(map(str, version))} vào thư mục tools của dự án.")
+    return bundled_go
+
+
+def _build_backend() -> Path | None:
+    go_binary = _ensure_go()
+    if go_binary is None:
+        return None
+
+    go_dir = ROOT / "go"
+    bin_dir = go_dir / "bin"
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env["PATH"] = str(go_binary.parent) + os.pathsep + env.get("PATH", "")
+    targets = [
+        ("controlplane", "./cmd/controlplane"),
+        ("cp-worker", "./cmd/cp-worker"),
+    ]
+    for name, package in targets:
+        output = bin_dir / _expected_image(name)
+        _launcher_log(f"Đang build {name}…")
+        try:
+            result = subprocess.run(
+                [str(go_binary), "build", "-o", str(output), package],
+                cwd=go_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=900,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            _launcher_log(f"Không build được {name}: {exc}")
+            return None
+        if result.stdout:
+            _launcher_log(result.stdout.strip())
+        if result.returncode != 0:
+            if result.stderr:
+                _launcher_log(result.stderr.strip())
+            _launcher_log(f"Build {name} thất bại; xem log tại {WEB_LOG}.")
+            return None
+        _launcher_log(f"Đã build {name}.")
+    return bin_dir / _expected_image("controlplane")
+
+
 def start() -> int:
     port = _port()
     pid = _read_pid()
@@ -203,9 +348,12 @@ def start() -> int:
         return 1
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-    go_binary = ROOT / "go" / "bin" / ("controlplane.exe" if os.name == "nt" else "controlplane")
-    if not go_binary.exists():
-        print(f"Không tìm thấy {go_binary}. Hãy build Go trước khi bật web.")
+    go_binary = ROOT / "go" / "bin" / _expected_image("controlplane")
+    worker_binary = ROOT / "go" / "bin" / _expected_image("cp-worker")
+    if not go_binary.is_file() or not worker_binary.is_file():
+        go_binary = _build_backend()
+    if go_binary is None or not go_binary.is_file():
+        print(f"Chưa chuẩn bị được backend. Xem log: {WEB_LOG}")
         return 1
     command = [str(go_binary)]
 
@@ -253,6 +401,10 @@ def start() -> int:
         if _api_ok(port):
             print(f"Web app đã sẵn sàng: http://127.0.0.1:{port} (PID {process.pid})")
             print(f"Log: {WEB_LOG}")
+            try:
+                webbrowser.open(f"http://127.0.0.1:{port}")
+            except webbrowser.Error as exc:
+                _launcher_log(f"Không tự mở được trình duyệt: {exc}")
             return 0
         time.sleep(0.5)
 
