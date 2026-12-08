@@ -1,0 +1,25 @@
+{
+  "ai_provider_priority": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "enabled": false,
+  "id": "whatsapp-01",
+  "login_status": "logged_out",
+  "name": "WhatsApp Bot",
+  "owner_id": "u_example",
+  "owner_username": "admin",
+  "paths": {
+    "auth_dir": "auth",
+    "log_dir": "logs",
+    "prompt_file": "../../../workers/whatsapp/prompt.txt"
+  },
+  "platform": "whatsapp",
+  "plugins": {},
+  "ports": {
+    "worker": 5110
+  },
+  "transport": "gowa"
+}

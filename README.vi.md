@@ -151,6 +151,15 @@ http://127.0.0.1:3000
 
 Ứng dụng đọc cấu hình từ `.env`.
 
+Có thể tạo các file cấu hình local từ mẫu:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item ai_providers.example.json ai_providers.json
+```
+
+Mẫu cấu hình bot nằm trong `config-examples/bots/`. Nếu cần, chép `bot.json` của nền tảng tương ứng vào `data/bots/<instance>/`. Dữ liệu runtime, khóa bí mật, phiên đăng nhập bot và binary local không được đưa lên GitHub; hãy cấu hình thông tin xác thực trong ứng dụng và giữ chúng ở máy local.
+
 Các biến quan trọng:
 
 | Biến | Mục đích |

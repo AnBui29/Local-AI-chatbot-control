@@ -1,0 +1,25 @@
+{
+  "ai_provider_priority": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "enabled": false,
+  "id": "zalo-01",
+  "login_status": "logged_out",
+  "name": "Zalo Bot",
+  "owner_id": "u_example",
+  "owner_username": "admin",
+  "paths": {
+    "auth_dir": "auth",
+    "log_dir": "logs",
+    "prompt_file": "../../../workers/zalo/prompt.txt"
+  },
+  "platform": "zalo",
+  "plugins": {},
+  "ports": {
+    "worker": 5010
+  },
+  "transport": "zca-js"
+}

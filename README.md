@@ -151,6 +151,15 @@ http://127.0.0.1:3000
 
 Configuration is read from `.env`.
 
+Optional sample files are included for local setup:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item ai_providers.example.json ai_providers.json
+```
+
+The bot configuration templates are in `config-examples/bots/`. Copy a platform's `bot.json` into its matching `data/bots/<instance>/` folder if you need a starting point. Runtime data, provider secrets, bot sessions, and local binaries are intentionally not included; configure credentials in the app and keep them local.
+
 Important variables:
 
 | Variable | Purpose |

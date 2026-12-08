@@ -1,0 +1,25 @@
+{
+  "ai_provider_priority": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "enabled": false,
+  "id": "messenger-01",
+  "login_status": "logged_out",
+  "name": "Messenger Bot",
+  "owner_id": "u_example",
+  "owner_username": "admin",
+  "paths": {
+    "auth_dir": "auth",
+    "log_dir": "logs",
+    "prompt_file": "../../../workers/messenger/prompt.txt"
+  },
+  "platform": "messenger",
+  "plugins": {},
+  "ports": {
+    "worker": 5410
+  },
+  "transport": "graph"
+}
