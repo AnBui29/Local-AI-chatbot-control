@@ -1,0 +1,55 @@
+{
+  "code": "no_bold",
+  "name": "Bỏ in đậm",
+  "description": "Tự động chuyển hết chữ in đậm trong tin gửi thành chữ thường. AI không bao giờ ghi in đậm nữa.",
+  "icon": "type",
+  "group": "ai",
+  "kind": "code",
+  "order": 18,
+  "default_enabled": true,
+  "recommended": true,
+  "config_schema": {
+    "also_italic": {
+      "type": "bool",
+      "default": false,
+      "label": "Bỏ cả in nghiêng và gạch ngang"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt",
+    "ai.post_reply"
+  ],
+  "priority": 20,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "no_bold.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 20,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:directive"
+      ]
+    },
+    {
+      "id": "no_bold.ai.post_reply",
+      "runtime": "ai",
+      "hook": "ai.post_reply",
+      "priority": 20,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

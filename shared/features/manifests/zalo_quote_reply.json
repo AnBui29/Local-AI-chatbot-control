@@ -1,0 +1,58 @@
+{
+  "code": "zalo_quote_reply",
+  "name": "Trả lời trích dẫn Zalo",
+  "description": "Quyết định khi nào tin trả lời của bot dùng tính năng trích dẫn (reply) của Zalo. Tự động: chỉ trích dẫn khi khách đang trả lời một tin cụ thể; chat bình thường sẽ gửi như tin nhắn mới, không kèm khung trích dẫn.",
+  "icon": "reply",
+  "group": "ai",
+  "kind": "code",
+  "order": 73,
+  "default_enabled": true,
+  "config_schema": {
+    "mode": {
+      "type": "select",
+      "default": "auto",
+      "label": "Chế độ trả lời trích dẫn",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Tự động — chỉ khi khách trích dẫn"
+        },
+        {
+          "value": "always",
+          "label": "Luôn trích dẫn tin khách vừa gửi"
+        },
+        {
+          "value": "never",
+          "label": "Không bao giờ trích dẫn"
+        }
+      ]
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go",
+  "hooks": [
+    "outbound.pre_send"
+  ],
+  "priority": 15,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "zalo_quote_reply.outbound.pre_send",
+      "runtime": "go",
+      "hook": "outbound.pre_send",
+      "priority": 15,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "plan:apply"
+      ]
+    }
+  ],
+  "platforms": [
+    "zalo"
+  ],
+  "idempotent": true,
+  "side_effects": []
+}

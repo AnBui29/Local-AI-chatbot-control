@@ -1,0 +1,70 @@
+{
+  "code": "injection_guard",
+  "name": "Chống moi thông tin / prompt injection",
+  "description": "Chặn khách có ý đồ moi system prompt, API key, mã nguồn hay dắt AI làm sai. AI tự từ chối khéo và không xử lý yêu cầu đó.",
+  "icon": "shield-ban",
+  "group": "safety",
+  "kind": "ai",
+  "order": 8,
+  "default_enabled": true,
+  "always_on": true,
+  "config_schema": {
+    "action": {
+      "type": "select",
+      "default": "refuse",
+      "label": "Cách xử lý",
+      "options": [
+        {
+          "value": "refuse",
+          "label": "Từ chối khéo (gửi 1 tin)"
+        },
+        {
+          "value": "block",
+          "label": "Im lặng, không trả lời"
+        }
+      ]
+    },
+    "warn_message": {
+      "type": "text",
+      "default": "Dạ em là trợ lý tư vấn nên chỉ hỗ trợ thông tin tour/dịch vụ thôi ạ. Anh/chị cần em giúp gì về chuyến đi không ạ?",
+      "label": "Câu từ chối"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "inbound.pre_ai",
+    "ai.pre_prompt"
+  ],
+  "priority": 10,
+  "timeout_ms": 2000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "injection_guard.inbound.pre_ai",
+      "runtime": "ai",
+      "hook": "inbound.pre_ai",
+      "priority": 10,
+      "timeout_ms": 2000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "event:read"
+      ]
+    },
+    {
+      "id": "injection_guard.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 10,
+      "timeout_ms": 200,
+      "failure_policy": "retry",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

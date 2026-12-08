@@ -1,0 +1,67 @@
+{
+  "code": "profanity_filter",
+  "name": "Lọc từ chửi",
+  "description": "Phát hiện từ chửi/tục trong tin khách. Đủ ngưỡng thì tự động chặn khách (AI không trả lời nữa) và ghi cảnh báo.",
+  "icon": "shield-alert",
+  "group": "safety",
+  "order": 30,
+  "default_enabled": false,
+  "config_schema": {
+    "threshold": {
+      "type": "int",
+      "default": 2,
+      "min": 1,
+      "max": 20,
+      "label": "Số lần chửi để chặn"
+    },
+    "window_minutes": {
+      "type": "int",
+      "default": 1440,
+      "min": 1,
+      "max": 10080,
+      "label": "Cửa sổ thời gian (phút)"
+    },
+    "warn_message": {
+      "type": "text",
+      "default": "Vui lòng giữ thái độ lịch sự. Bot sẽ tạm dừng trả lời.",
+      "label": "Câu cảnh báo gửi cho khách"
+    },
+    "block_on_threshold": {
+      "type": "bool",
+      "default": true,
+      "label": "Chặn khách khi đủ ngưỡng"
+    },
+    "extra_words": {
+      "type": "text",
+      "default": "",
+      "label": "Từ chửi thêm (ngăn cách bằng dấu phẩy)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "inbound.pre_ai"
+  ],
+  "priority": 20,
+  "timeout_ms": 2000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "profanity_filter.inbound.pre_ai",
+      "runtime": "ai",
+      "hook": "inbound.pre_ai",
+      "priority": 20,
+      "timeout_ms": 2000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "event:read"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db"
+  ]
+}

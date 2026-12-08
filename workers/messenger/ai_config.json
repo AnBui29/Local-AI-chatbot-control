@@ -1,0 +1,4 @@
+{
+  "base_url": "https://api.muskapi.cc/v1",
+  "model": "gpt-5.6-luna"
+}

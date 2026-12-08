@@ -1,0 +1,82 @@
+{
+  "code": "web_search",
+  "name": "Tra cứu web",
+  "description": "Khi khách hỏi thông tin cần tra cứu (thời tiết, sự kiện, tin tức, giá thị trường...), AI tra web rồi trả lời. Bật/tắt riêng từng bot.",
+  "icon": "globe",
+  "group": "ai",
+  "kind": "ai",
+  "order": 14,
+  "default_enabled": false,
+  "config_schema": {
+    "mode": {
+      "type": "select",
+      "default": "auto",
+      "label": "Khi nào tra",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Tự động khi cần"
+        },
+        {
+          "value": "always",
+          "label": "Luôn tra mạng"
+        }
+      ]
+    },
+    "max_results": {
+      "type": "int",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "label": "Số kết quả tối đa"
+    },
+    "provider": {
+      "type": "select",
+      "default": "duckduckgo",
+      "label": "Nguồn tra cứu",
+      "options": [
+        {
+          "value": "duckduckgo",
+          "label": "DuckDuckGo (miễn phí)"
+        },
+        {
+          "value": "tavily",
+          "label": "Tavily (cần API key)"
+        }
+      ]
+    },
+    "api_key": {
+      "type": "text",
+      "default": "",
+      "label": "API key (chỉ khi dùng Tavily)",
+      "secret": true
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 60,
+  "timeout_ms": 5000,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "web_search.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 60,
+      "timeout_ms": 5000,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:generate"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "network"
+  ]
+}

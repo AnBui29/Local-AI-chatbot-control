@@ -1,0 +1,38 @@
+# .gitignore
+# Runtime data, databases, logs and uploaded media
+data/
+storages/
+backup/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+*.session
+*.pid
+*.log
+
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.dpapi.json
+ai_providers.json
+**/.gowa_auth
+**/.whatsapp_state.json
+
+# Tooling, build output and local binaries
+.kilo/
+.codebase-memory/
+go/bin/
+go/cp-worker.exe
+*.exe
+*.dll
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+
+# Stale local backups
+*.bak
+*.fontfix.bak

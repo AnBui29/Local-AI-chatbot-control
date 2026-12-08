@@ -1,0 +1,60 @@
+{
+  "code": "escalation_guard",
+  "name": "Cảnh báo cần nhân viên",
+  "description": "Tự soi các tin gần nhất để phát hiện hội thoại cần người thật: tranh chấp tiền (cọc/hoàn/huỷ), khiếu nại hoặc bức xúc, và câu hỏi bị hỏi lặp nhiều lần. Khi phát hiện, hệ thống gắn nhãn \"Cần nhân viên\", đánh dấu cần trả lời và thông báo trên hộp thư. Không can thiệp vào luồng trả lời tự động.",
+  "icon": "alert-octagon",
+  "group": "ai",
+  "kind": "ai",
+  "order": 29,
+  "default_enabled": false,
+  "config_schema": {
+    "window": {
+      "type": "int",
+      "default": 12,
+      "min": 4,
+      "max": 40,
+      "label": "Số tin gần nhất để soi"
+    },
+    "repeat_threshold": {
+      "type": "int",
+      "default": 3,
+      "min": 2,
+      "max": 10,
+      "label": "Số lần câu hỏi lặp để cảnh báo"
+    },
+    "cooldown_minutes": {
+      "type": "int",
+      "default": 45,
+      "min": 5,
+      "max": 1440,
+      "label": "Thời gian chờ trước khi cảnh báo lại (phút)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go",
+  "hooks": [
+    "timer.tick"
+  ],
+  "priority": 60,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "escalation_guard.timer.tick",
+      "runtime": "go",
+      "hook": "timer.tick",
+      "priority": 60,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "timer:read"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db"
+  ]
+}

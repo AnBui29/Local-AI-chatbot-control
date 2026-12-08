@@ -1,0 +1,53 @@
+{
+  "code": "retry_failed",
+  "name": "Tự gửi lại khi lỗi",
+  "description": "Nếu gửi tin cho khách thất bại (mất mạng, worker bận), tự động thử gửi lại vài lần thay vì bỏ dở. Không áp dụng cho lỗi vĩnh viễn.",
+  "icon": "rotate-cw",
+  "group": "system",
+  "order": 50,
+  "default_enabled": true,
+  "config_schema": {
+    "max_retries": {
+      "type": "int",
+      "default": 2,
+      "min": 0,
+      "max": 5,
+      "label": "Số lần gửi lại tối đa"
+    },
+    "delay_seconds": {
+      "type": "int",
+      "default": 3,
+      "min": 0,
+      "max": 60,
+      "label": "Chờ giữa các lần (giây)"
+    }
+  },
+  "kind": "code",
+  "api_version": 1,
+  "config_version": 2,
+  "runtime": "go",
+  "hooks": [
+    "outbound.failed"
+  ],
+  "priority": 20,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "retry_failed.outbound.failed",
+      "runtime": "go",
+      "hook": "outbound.failed",
+      "priority": 20,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "plan:apply"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "send"
+  ]
+}

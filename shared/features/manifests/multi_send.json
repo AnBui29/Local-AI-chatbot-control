@@ -1,0 +1,65 @@
+{
+  "code": "multi_send",
+  "name": "Gửi nhiều tin liên tiếp",
+  "description": "AI tự quyết định gửi 1-3 tin ngắn liên tiếp cho tự nhiên như người thật; hệ thống không tách câu bằng code.",
+  "icon": "messages-square",
+  "group": "ai",
+  "kind": "code",
+  "order": 70,
+  "default_enabled": false,
+  "config_schema": {
+    "delay_seconds": {
+      "type": "int",
+      "default": 2,
+      "min": 0,
+      "max": 30,
+      "label": "Chờ giữa các tin (giây)"
+    },
+    "max_messages": {
+      "type": "select",
+      "default": "3",
+      "label": "Số tin tối đa (AI tự quyết trong giới hạn này)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 tin"
+        },
+        {
+          "value": "2",
+          "label": "2 tin"
+        },
+        {
+          "value": "3",
+          "label": "3 tin"
+        }
+      ]
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.post_reply"
+  ],
+  "priority": 40,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "multi_send.ai.post_reply",
+      "runtime": "ai",
+      "hook": "ai.post_reply",
+      "priority": 40,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "send"
+  ]
+}

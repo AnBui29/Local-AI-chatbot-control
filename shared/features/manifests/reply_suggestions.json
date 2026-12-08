@@ -1,0 +1,39 @@
+{
+  "code": "reply_suggestions",
+  "name": "Gợi ý 5 câu trả lời",
+  "description": "AI gợi ý 5 câu trả lời tiếp theo cho nhân viên chọn, dựa trên tin nhắn khách vừa gửi. Chỉ chạy sau khi gộp tin nhắn để mỗi lượt khách nhắn chỉ tốn 1 token. Nhân viên vẫn là người bấm gửi.",
+  "icon": "message-square",
+  "group": "ai",
+  "kind": "ai",
+  "order": 29,
+  "default_enabled": false,
+  "config_schema": {},
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.auxiliary"
+  ],
+  "priority": 45,
+  "timeout_ms": 30000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "reply_suggestions.ai.auxiliary",
+      "runtime": "ai",
+      "hook": "ai.auxiliary",
+      "priority": 45,
+      "timeout_ms": 30000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "ai:generate"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db",
+    "ai_call"
+  ]
+}

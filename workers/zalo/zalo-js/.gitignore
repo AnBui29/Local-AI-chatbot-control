@@ -1,0 +1,6 @@
+node_modules/
+qr.png
+zalo_result.json
+zalo_session.json
+__pycache__/
+public/qr.png

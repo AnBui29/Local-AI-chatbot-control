@@ -1,0 +1,1752 @@
+[
+  {
+    "code": "SA",
+    "name": "Ả Rập Xê-út",
+    "name_en": "Saudi Arabia",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "name_en": "Afghanistan",
+    "language": "tuk",
+    "language_name": "Turkmen"
+  },
+  {
+    "code": "EG",
+    "name": "Ai Cập",
+    "name_en": "Egypt",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "TW",
+    "name": "Đài Loan",
+    "name_en": "Taiwan",
+    "language": "zho",
+    "language_name": "Chinese"
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "name_en": "Albania",
+    "language": "sqi",
+    "language_name": "Albanian"
+  },
+  {
+    "code": "DZ",
+    "name": "Algeria",
+    "name_en": "Algeria",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "DK",
+    "name": "Đan Mạch",
+    "name_en": "Denmark",
+    "language": "dan",
+    "language_name": "Danish"
+  },
+  {
+    "code": "IN",
+    "name": "Ấn Độ",
+    "name_en": "India",
+    "language": "hin",
+    "language_name": "Hindi"
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "name_en": "Andorra",
+    "language": "cat",
+    "language_name": "Catalan"
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "name_en": "Angola",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "AI",
+    "name": "Anguilla",
+    "name_en": "Anguilla",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "AG",
+    "name": "Antigua và Barbuda",
+    "name_en": "Antigua and Barbuda",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "AT",
+    "name": "Áo",
+    "name_en": "Austria",
+    "language": "bar",
+    "language_name": "Austro-Bavarian German"
+  },
+  {
+    "code": "BV",
+    "name": "Đảo Bouvet",
+    "name_en": "Bouvet Island",
+    "language": "nor",
+    "language_name": "Norwegian"
+  },
+  {
+    "code": "CX",
+    "name": "Đảo Giáng Sinh",
+    "name_en": "Christmas Island",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "IM",
+    "name": "Đảo Man",
+    "name_en": "Isle of Man",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "NF",
+    "name": "Đảo Norfolk",
+    "name_en": "Norfolk Island",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "name_en": "Argentina",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "name_en": "Armenia",
+    "language": "hye",
+    "language_name": "Armenian"
+  },
+  {
+    "code": "AW",
+    "name": "Aruba",
+    "name_en": "Aruba",
+    "language": "nld",
+    "language_name": "Dutch"
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "name_en": "Australia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "name_en": "Azerbaijan",
+    "language": "aze",
+    "language_name": "Azerbaijani"
+  },
+  {
+    "code": "PL",
+    "name": "Ba Lan",
+    "name_en": "Poland",
+    "language": "pol",
+    "language_name": "Polish"
+  },
+  {
+    "code": "MK",
+    "name": "Bắc Macedonia",
+    "name_en": "North Macedonia",
+    "language": "mkd",
+    "language_name": "Macedonian"
+  },
+  {
+    "code": "BS",
+    "name": "Bahamas",
+    "name_en": "Bahamas",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "name_en": "Bahrain",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "name_en": "Bangladesh",
+    "language": "ben",
+    "language_name": "Bengali"
+  },
+  {
+    "code": "BB",
+    "name": "Barbados",
+    "name_en": "Barbados",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "name_en": "Belarus",
+    "language": "rus",
+    "language_name": "Russian"
+  },
+  {
+    "code": "BZ",
+    "name": "Belize",
+    "name_en": "Belize",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "BJ",
+    "name": "Benin",
+    "name_en": "Benin",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "BM",
+    "name": "Bermuda",
+    "name_en": "Bermuda",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "name_en": "Bhutan",
+    "language": "dzo",
+    "language_name": "Dzongkha"
+  },
+  {
+    "code": "BE",
+    "name": "Bỉ",
+    "name_en": "Belgium",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "PT",
+    "name": "Bồ Đào Nha",
+    "name_en": "Portugal",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "BO",
+    "name": "Bolivia",
+    "name_en": "Bolivia",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia và Herzegovina",
+    "name_en": "Bosnia and Herzegovina",
+    "language": "bos",
+    "language_name": "Bosnian"
+  },
+  {
+    "code": "BW",
+    "name": "Botswana",
+    "name_en": "Botswana",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "name_en": "Brazil",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "BN",
+    "name": "Brunei",
+    "name_en": "Brunei",
+    "language": "msa",
+    "language_name": "Malay"
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "name_en": "Bulgaria",
+    "language": "bul",
+    "language_name": "Bulgarian"
+  },
+  {
+    "code": "BF",
+    "name": "Burkina Faso",
+    "name_en": "Burkina Faso",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "BI",
+    "name": "Burundi",
+    "name_en": "Burundi",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "BQ",
+    "name": "Ca-ri-bê Hà Lan",
+    "name_en": "Caribbean Netherlands",
+    "language": "nld",
+    "language_name": "Dutch"
+  },
+  {
+    "code": "UM",
+    "name": "Các tiểu đảo xa của Hoa Kỳ",
+    "name_en": "United States Minor Outlying Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "AE",
+    "name": "Các Tiểu Vương quốc Ả Rập Thống nhất",
+    "name_en": "United Arab Emirates",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "CM",
+    "name": "Cameroon",
+    "name_en": "Cameroon",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "KH",
+    "name": "Campuchia",
+    "name_en": "Cambodia",
+    "language": "khm",
+    "language_name": "Khmer"
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "name_en": "Canada",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "CV",
+    "name": "Cape Verde",
+    "name_en": "Cape Verde",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "TD",
+    "name": "Chad",
+    "name_en": "Chad",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "name_en": "Chile",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "name_en": "Colombia",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "KM",
+    "name": "Comoros",
+    "name_en": "Comoros",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "DO",
+    "name": "Cộng hòa Dominica",
+    "name_en": "Dominican Republic",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "CF",
+    "name": "Cộng hòa Trung Phi",
+    "name_en": "Central African Republic",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "CG",
+    "name": "Congo - Brazzaville",
+    "name_en": "Congo",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "CD",
+    "name": "Congo - Kinshasa",
+    "name_en": "DR Congo",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "CR",
+    "name": "Costa Rica",
+    "name_en": "Costa Rica",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "CI",
+    "name": "Côte d’Ivoire",
+    "name_en": "Ivory Coast",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "name_en": "Croatia",
+    "language": "hrv",
+    "language_name": "Croatian"
+  },
+  {
+    "code": "CU",
+    "name": "Cuba",
+    "name_en": "Cuba",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "CW",
+    "name": "Curaçao",
+    "name_en": "Curaçao",
+    "language": "pap",
+    "language_name": "Papiamento"
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "name_en": "Djibouti",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "DM",
+    "name": "Dominica",
+    "name_en": "Dominica",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "EC",
+    "name": "Ecuador",
+    "name_en": "Ecuador",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "SV",
+    "name": "El Salvador",
+    "name_en": "El Salvador",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "ER",
+    "name": "Eritrea",
+    "name_en": "Eritrea",
+    "language": "tir",
+    "language_name": "Tigrinya"
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "name_en": "Estonia",
+    "language": "est",
+    "language_name": "Estonian"
+  },
+  {
+    "code": "ET",
+    "name": "Ethiopia",
+    "name_en": "Ethiopia",
+    "language": "amh",
+    "language_name": "Amharic"
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "name_en": "Fiji",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GA",
+    "name": "Gabon",
+    "name_en": "Gabon",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "GM",
+    "name": "Gambia",
+    "name_en": "Gambia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "name_en": "Georgia",
+    "language": "kat",
+    "language_name": "Georgian"
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "name_en": "Ghana",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GI",
+    "name": "Gibraltar",
+    "name_en": "Gibraltar",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GL",
+    "name": "Greenland",
+    "name_en": "Greenland",
+    "language": "kal",
+    "language_name": "Greenlandic"
+  },
+  {
+    "code": "GD",
+    "name": "Grenada",
+    "name_en": "Grenada",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GP",
+    "name": "Guadeloupe",
+    "name_en": "Guadeloupe",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "GU",
+    "name": "Guam",
+    "name_en": "Guam",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GT",
+    "name": "Guatemala",
+    "name_en": "Guatemala",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "GG",
+    "name": "Guernsey",
+    "name_en": "Guernsey",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GF",
+    "name": "Guiana thuộc Pháp",
+    "name_en": "French Guiana",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "GN",
+    "name": "Guinea",
+    "name_en": "Guinea",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "GQ",
+    "name": "Guinea Xích Đạo",
+    "name_en": "Equatorial Guinea",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "GW",
+    "name": "Guinea-Bissau",
+    "name_en": "Guinea-Bissau",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "GY",
+    "name": "Guyana",
+    "name_en": "Guyana",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "NL",
+    "name": "Hà Lan",
+    "name_en": "Netherlands",
+    "language": "nld",
+    "language_name": "Dutch"
+  },
+  {
+    "code": "HT",
+    "name": "Haiti",
+    "name_en": "Haiti",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "KR",
+    "name": "Hàn Quốc",
+    "name_en": "South Korea",
+    "language": "kor",
+    "language_name": "Korean"
+  },
+  {
+    "code": "US",
+    "name": "Hoa Kỳ",
+    "name_en": "United States",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "HN",
+    "name": "Honduras",
+    "name_en": "Honduras",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "HK",
+    "name": "Hồng Kông, Trung Quốc",
+    "name_en": "Hong Kong",
+    "language": "zho",
+    "language_name": "Chinese"
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "name_en": "Hungary",
+    "language": "hun",
+    "language_name": "Hungarian"
+  },
+  {
+    "code": "GR",
+    "name": "Hy Lạp",
+    "name_en": "Greece",
+    "language": "ell",
+    "language_name": "Greek"
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "name_en": "Iceland",
+    "language": "isl",
+    "language_name": "Icelandic"
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "name_en": "Indonesia",
+    "language": "ind",
+    "language_name": "Indonesian"
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "name_en": "Iran",
+    "language": "fas",
+    "language_name": "Persian (Farsi)"
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "name_en": "Iraq",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "name_en": "Ireland",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "name_en": "Israel",
+    "language": "heb",
+    "language_name": "Hebrew"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "name_en": "Italy",
+    "language": "ita",
+    "language_name": "Italian"
+  },
+  {
+    "code": "JM",
+    "name": "Jamaica",
+    "name_en": "Jamaica",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "JE",
+    "name": "Jersey",
+    "name_en": "Jersey",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "name_en": "Jordan",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "name_en": "Kazakhstan",
+    "language": "kaz",
+    "language_name": "Kazakh"
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "name_en": "Kenya",
+    "language": "swa",
+    "language_name": "Swahili"
+  },
+  {
+    "code": "KI",
+    "name": "Kiribati",
+    "name_en": "Kiribati",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "XK",
+    "name": "Kosovo",
+    "name_en": "Kosovo",
+    "language": "sqi",
+    "language_name": "Albanian"
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "name_en": "Kuwait",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "name_en": "Kyrgyzstan",
+    "language": "kir",
+    "language_name": "Kyrgyz"
+  },
+  {
+    "code": "IO",
+    "name": "Lãnh thổ Ấn Độ Dương thuộc Anh",
+    "name_en": "British Indian Ocean Territory",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "PS",
+    "name": "Lãnh thổ Palestine",
+    "name_en": "Palestine",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "TF",
+    "name": "Lãnh thổ phía Nam Thuộc Pháp",
+    "name_en": "French Southern and Antarctic Lands",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "LA",
+    "name": "Lào",
+    "name_en": "Laos",
+    "language": "lao",
+    "language_name": "Lao"
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "name_en": "Latvia",
+    "language": "lav",
+    "language_name": "Latvian"
+  },
+  {
+    "code": "LS",
+    "name": "Lesotho",
+    "name_en": "Lesotho",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "LB",
+    "name": "Li-băng",
+    "name_en": "Lebanon",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "name_en": "Liberia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "name_en": "Libya",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "name_en": "Liechtenstein",
+    "language": "deu",
+    "language_name": "German"
+  },
+  {
+    "code": "LT",
+    "name": "Litva",
+    "name_en": "Lithuania",
+    "language": "lit",
+    "language_name": "Lithuanian"
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "name_en": "Luxembourg",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "MA",
+    "name": "Ma-rốc",
+    "name_en": "Morocco",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "MO",
+    "name": "Macao, Trung Quốc",
+    "name_en": "Macau",
+    "language": "zho",
+    "language_name": "Chinese"
+  },
+  {
+    "code": "MG",
+    "name": "Madagascar",
+    "name_en": "Madagascar",
+    "language": "mlg",
+    "language_name": "Malagasy"
+  },
+  {
+    "code": "MW",
+    "name": "Malawi",
+    "name_en": "Malawi",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "name_en": "Malaysia",
+    "language": "msa",
+    "language_name": "Malay"
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "name_en": "Maldives",
+    "language": "div",
+    "language_name": "Maldivian"
+  },
+  {
+    "code": "ML",
+    "name": "Mali",
+    "name_en": "Mali",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "name_en": "Malta",
+    "language": "mlt",
+    "language_name": "Maltese"
+  },
+  {
+    "code": "MQ",
+    "name": "Martinique",
+    "name_en": "Martinique",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "MR",
+    "name": "Mauritania",
+    "name_en": "Mauritania",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "name_en": "Mauritius",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "YT",
+    "name": "Mayotte",
+    "name_en": "Mayotte",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "name_en": "Mexico",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "FM",
+    "name": "Micronesia",
+    "name_en": "Micronesia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "name_en": "Moldova",
+    "language": "ron",
+    "language_name": "Moldavian"
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "name_en": "Monaco",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "MN",
+    "name": "Mông Cổ",
+    "name_en": "Mongolia",
+    "language": "mon",
+    "language_name": "Mongolian"
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "name_en": "Montenegro",
+    "language": "cnr",
+    "language_name": "Montenegrin"
+  },
+  {
+    "code": "MS",
+    "name": "Montserrat",
+    "name_en": "Montserrat",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "MZ",
+    "name": "Mozambique",
+    "name_en": "Mozambique",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar (Miến Điện)",
+    "name_en": "Myanmar",
+    "language": "mya",
+    "language_name": "Burmese"
+  },
+  {
+    "code": "NO",
+    "name": "Na Uy",
+    "name_en": "Norway",
+    "language": "nno",
+    "language_name": "Norwegian Nynorsk"
+  },
+  {
+    "code": "AQ",
+    "name": "Nam Cực",
+    "name_en": "Antarctica",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "GS",
+    "name": "Nam Georgia & Quần đảo Nam Sandwich",
+    "name_en": "South Georgia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "ZA",
+    "name": "Nam Phi",
+    "name_en": "South Africa",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SS",
+    "name": "Nam Sudan",
+    "name_en": "South Sudan",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "name_en": "Namibia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "NR",
+    "name": "Nauru",
+    "name_en": "Nauru",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "name_en": "Nepal",
+    "language": "nep",
+    "language_name": "Nepali"
+  },
+  {
+    "code": "NC",
+    "name": "New Caledonia",
+    "name_en": "New Caledonia",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "name_en": "New Zealand",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "RU",
+    "name": "Nga",
+    "name_en": "Russia",
+    "language": "rus",
+    "language_name": "Russian"
+  },
+  {
+    "code": "JP",
+    "name": "Nhật Bản",
+    "name_en": "Japan",
+    "language": "jpn",
+    "language_name": "Japanese"
+  },
+  {
+    "code": "NI",
+    "name": "Nicaragua",
+    "name_en": "Nicaragua",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "name_en": "Niger",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "name_en": "Nigeria",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "NU",
+    "name": "Niue",
+    "name_en": "Niue",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "name_en": "Oman",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "name_en": "Pakistan",
+    "language": "urd",
+    "language_name": "Urdu"
+  },
+  {
+    "code": "PW",
+    "name": "Palau",
+    "name_en": "Palau",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "PA",
+    "name": "Panama",
+    "name_en": "Panama",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "PG",
+    "name": "Papua New Guinea",
+    "name_en": "Papua New Guinea",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "PY",
+    "name": "Paraguay",
+    "name_en": "Paraguay",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "name_en": "Peru",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "FI",
+    "name": "Phần Lan",
+    "name_en": "Finland",
+    "language": "swe",
+    "language_name": "Swedish"
+  },
+  {
+    "code": "FR",
+    "name": "Pháp",
+    "name_en": "France",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "name_en": "Philippines",
+    "language": "fil",
+    "language_name": "Filipino"
+  },
+  {
+    "code": "PF",
+    "name": "Polynesia thuộc Pháp",
+    "name_en": "French Polynesia",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "PR",
+    "name": "Puerto Rico",
+    "name_en": "Puerto Rico",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "name_en": "Qatar",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "AX",
+    "name": "Quần đảo Åland",
+    "name_en": "Åland Islands",
+    "language": "swe",
+    "language_name": "Swedish"
+  },
+  {
+    "code": "MP",
+    "name": "Quần đảo Bắc Mariana",
+    "name_en": "Northern Mariana Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "KY",
+    "name": "Quần đảo Cayman",
+    "name_en": "Cayman Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "CC",
+    "name": "Quần đảo Cocos (Keeling)",
+    "name_en": "Cocos (Keeling) Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "CK",
+    "name": "Quần đảo Cook",
+    "name_en": "Cook Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "FK",
+    "name": "Quần đảo Falkland",
+    "name_en": "Falkland Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "FO",
+    "name": "Quần đảo Faroe",
+    "name_en": "Faroe Islands",
+    "language": "dan",
+    "language_name": "Danish"
+  },
+  {
+    "code": "HM",
+    "name": "Quần đảo Heard và McDonald",
+    "name_en": "Heard Island and McDonald Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "MH",
+    "name": "Quần đảo Marshall",
+    "name_en": "Marshall Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "PN",
+    "name": "Quần đảo Pitcairn",
+    "name_en": "Pitcairn Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SB",
+    "name": "Quần đảo Solomon",
+    "name_en": "Solomon Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "TC",
+    "name": "Quần đảo Turks và Caicos",
+    "name_en": "Turks and Caicos Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "VG",
+    "name": "Quần đảo Virgin thuộc Anh",
+    "name_en": "British Virgin Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "VI",
+    "name": "Quần đảo Virgin thuộc Mỹ",
+    "name_en": "United States Virgin Islands",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "RE",
+    "name": "Réunion",
+    "name_en": "Réunion",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "name_en": "Romania",
+    "language": "ron",
+    "language_name": "Romanian"
+  },
+  {
+    "code": "RW",
+    "name": "Rwanda",
+    "name_en": "Rwanda",
+    "language": "kin",
+    "language_name": "Kinyarwanda"
+  },
+  {
+    "code": "PM",
+    "name": "Saint Pierre và Miquelon",
+    "name_en": "Saint Pierre and Miquelon",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "WS",
+    "name": "Samoa",
+    "name_en": "Samoa",
+    "language": "smo",
+    "language_name": "Samoan"
+  },
+  {
+    "code": "AS",
+    "name": "Samoa thuộc Mỹ",
+    "name_en": "American Samoa",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "name_en": "San Marino",
+    "language": "ita",
+    "language_name": "Italian"
+  },
+  {
+    "code": "ST",
+    "name": "São Tomé và Príncipe",
+    "name_en": "São Tomé and Príncipe",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "CZ",
+    "name": "Séc",
+    "name_en": "Czechia",
+    "language": "ces",
+    "language_name": "Czech"
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "name_en": "Senegal",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "name_en": "Serbia",
+    "language": "srp",
+    "language_name": "Serbian"
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "name_en": "Seychelles",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "name_en": "Sierra Leone",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "name_en": "Singapore",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SX",
+    "name": "Sint Maarten",
+    "name_en": "Sint Maarten",
+    "language": "nld",
+    "language_name": "Dutch"
+  },
+  {
+    "code": "CY",
+    "name": "Síp",
+    "name_en": "Cyprus",
+    "language": "ell",
+    "language_name": "Greek"
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "name_en": "Slovakia",
+    "language": "slk",
+    "language_name": "Slovak"
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "name_en": "Slovenia",
+    "language": "slv",
+    "language_name": "Slovene"
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "name_en": "Somalia",
+    "language": "som",
+    "language_name": "Somali"
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "name_en": "Sri Lanka",
+    "language": "sin",
+    "language_name": "Sinhala"
+  },
+  {
+    "code": "BL",
+    "name": "St. Barthélemy",
+    "name_en": "Saint Barthélemy",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "SH",
+    "name": "St. Helena",
+    "name_en": "Saint Helena, Ascension and Tristan da Cunha",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "KN",
+    "name": "St. Kitts và Nevis",
+    "name_en": "Saint Kitts and Nevis",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "LC",
+    "name": "St. Lucia",
+    "name_en": "Saint Lucia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "MF",
+    "name": "St. Martin",
+    "name_en": "Saint Martin",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "VC",
+    "name": "St. Vincent và Grenadines",
+    "name_en": "Saint Vincent and the Grenadines",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "name_en": "Sudan",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "SR",
+    "name": "Suriname",
+    "name_en": "Suriname",
+    "language": "nld",
+    "language_name": "Dutch"
+  },
+  {
+    "code": "SJ",
+    "name": "Svalbard và Jan Mayen",
+    "name_en": "Svalbard and Jan Mayen",
+    "language": "nor",
+    "language_name": "Norwegian"
+  },
+  {
+    "code": "SZ",
+    "name": "Swaziland",
+    "name_en": "Eswatini",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "SY",
+    "name": "Syria",
+    "name_en": "Syria",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "name_en": "Tajikistan",
+    "language": "tgk",
+    "language_name": "Tajik"
+  },
+  {
+    "code": "TZ",
+    "name": "Tanzania",
+    "name_en": "Tanzania",
+    "language": "swa",
+    "language_name": "Swahili"
+  },
+  {
+    "code": "ES",
+    "name": "Tây Ban Nha",
+    "name_en": "Spain",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "EH",
+    "name": "Tây Sahara",
+    "name_en": "Western Sahara",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "TH",
+    "name": "Thái Lan",
+    "name_en": "Thailand",
+    "language": "tha",
+    "language_name": "Thai"
+  },
+  {
+    "code": "VA",
+    "name": "Thành Vatican",
+    "name_en": "Vatican City",
+    "language": "ita",
+    "language_name": "Italian"
+  },
+  {
+    "code": "TR",
+    "name": "Thổ Nhĩ Kỳ",
+    "name_en": "Türkiye",
+    "language": "tur",
+    "language_name": "Turkish"
+  },
+  {
+    "code": "SE",
+    "name": "Thụy Điển",
+    "name_en": "Sweden",
+    "language": "swe",
+    "language_name": "Swedish"
+  },
+  {
+    "code": "CH",
+    "name": "Thụy Sĩ",
+    "name_en": "Switzerland",
+    "language": "gsw",
+    "language_name": "German"
+  },
+  {
+    "code": "TL",
+    "name": "Timor-Leste",
+    "name_en": "Timor-Leste",
+    "language": "por",
+    "language_name": "Portuguese"
+  },
+  {
+    "code": "TG",
+    "name": "Togo",
+    "name_en": "Togo",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "TK",
+    "name": "Tokelau",
+    "name_en": "Tokelau",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "TO",
+    "name": "Tonga",
+    "name_en": "Tonga",
+    "language": "ton",
+    "language_name": "Tongan"
+  },
+  {
+    "code": "KP",
+    "name": "Triều Tiên",
+    "name_en": "North Korea",
+    "language": "kor",
+    "language_name": "Korean"
+  },
+  {
+    "code": "TT",
+    "name": "Trinidad và Tobago",
+    "name_en": "Trinidad and Tobago",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "CN",
+    "name": "Trung Quốc",
+    "name_en": "China",
+    "language": "zho",
+    "language_name": "Chinese"
+  },
+  {
+    "code": "TN",
+    "name": "Tunisia",
+    "name_en": "Tunisia",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "name_en": "Turkmenistan",
+    "language": "tuk",
+    "language_name": "Turkmen"
+  },
+  {
+    "code": "TV",
+    "name": "Tuvalu",
+    "name_en": "Tuvalu",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "DE",
+    "name": "Đức",
+    "name_en": "Germany",
+    "language": "deu",
+    "language_name": "German"
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "name_en": "Uganda",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "UA",
+    "name": "Ukraina",
+    "name_en": "Ukraine",
+    "language": "ukr",
+    "language_name": "Ukrainian"
+  },
+  {
+    "code": "UY",
+    "name": "Uruguay",
+    "name_en": "Uruguay",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "name_en": "Uzbekistan",
+    "language": "uzb",
+    "language_name": "Uzbek"
+  },
+  {
+    "code": "VU",
+    "name": "Vanuatu",
+    "name_en": "Vanuatu",
+    "language": "bis",
+    "language_name": "Bislama"
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela",
+    "name_en": "Venezuela",
+    "language": "spa",
+    "language_name": "Spanish"
+  },
+  {
+    "code": "VN",
+    "name": "Việt Nam",
+    "name_en": "Vietnam",
+    "language": "vie",
+    "language_name": "Vietnamese"
+  },
+  {
+    "code": "GB",
+    "name": "Vương quốc Anh",
+    "name_en": "United Kingdom",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "WF",
+    "name": "Wallis và Futuna",
+    "name_en": "Wallis and Futuna",
+    "language": "fra",
+    "language_name": "French"
+  },
+  {
+    "code": "YE",
+    "name": "Yemen",
+    "name_en": "Yemen",
+    "language": "ara",
+    "language_name": "Arabic"
+  },
+  {
+    "code": "ZM",
+    "name": "Zambia",
+    "name_en": "Zambia",
+    "language": "eng",
+    "language_name": "English"
+  },
+  {
+    "code": "ZW",
+    "name": "Zimbabwe",
+    "name_en": "Zimbabwe",
+    "language": "eng",
+    "language_name": "English"
+  }
+]

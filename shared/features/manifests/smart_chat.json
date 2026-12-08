@@ -1,0 +1,43 @@
+{
+  "code": "smart_chat",
+  "name": "Chat thông minh hơn",
+  "description": "Tăng khả năng suy luận và luồng xử lý của AI; mức độ AI ở mức cao nhất, thường là xhigh.",
+  "icon": "sparkles",
+  "group": "ai",
+  "kind": "ai",
+  "order": 12,
+  "default_enabled": false,
+  "recommended": true,
+  "config_schema": {
+    "playbook": {
+      "type": "textarea",
+      "default": "",
+      "label": "Playbook tư vấn (để trống = dùng mặc định)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 40,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "smart_chat.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 40,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

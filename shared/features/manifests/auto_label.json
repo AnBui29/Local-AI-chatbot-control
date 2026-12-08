@@ -1,0 +1,59 @@
+{
+  "code": "auto_label",
+  "name": "Dán nhãn bằng AI",
+  "description": "AI tự đọc hội thoại và dán nhãn ngắn cho khách (ví dụ: chỉ nhắn chơi, đang so giá, hỏi tour gia đình). Số nhãn không giới hạn; người vận hành có thể xoá từng nhãn. Bật ở đây để cho phép tính năng, sau đó bật riêng cho từng khách ở ô \"Nhãn\" trong hộp thư.",
+  "icon": "tag",
+  "group": "ai",
+  "kind": "ai",
+  "order": 28,
+  "default_enabled": false,
+  "config_schema": {
+    "max_labels": {
+      "type": "int",
+      "default": 15,
+      "min": 1,
+      "max": 30,
+      "label": "Số nhãn tối đa mỗi lần"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go+ai",
+  "hooks": [
+    "timer.tick",
+    "ai.auxiliary"
+  ],
+  "priority": 40,
+  "timeout_ms": 30000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "auto_label.timer.tick",
+      "runtime": "go",
+      "hook": "timer.tick",
+      "priority": 40,
+      "timeout_ms": 200,
+      "failure_policy": "retry",
+      "capabilities": [
+        "timer:read"
+      ]
+    },
+    {
+      "id": "auto_label.ai.auxiliary",
+      "runtime": "ai",
+      "hook": "ai.auxiliary",
+      "priority": 40,
+      "timeout_ms": 30000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "ai:generate"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db",
+    "ai_call"
+  ]
+}

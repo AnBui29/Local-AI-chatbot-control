@@ -1,0 +1,63 @@
+{
+  "code": "image_reader",
+  "name": "Đọc ảnh / GIF",
+  "description": "AI xem trực tiếp nội dung ảnh hoặc khung hình đầu của GIF khách gửi để tư vấn, thay vì trả lời chung chung là không xem được ảnh.",
+  "icon": "image",
+  "group": "ai",
+  "kind": "ai",
+  "order": 13,
+  "default_enabled": false,
+  "config_schema": {
+    "max_images": {
+      "type": "int",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "label": "Số ảnh/GIF tối đa mỗi lượt"
+    },
+    "detail": {
+      "type": "select",
+      "default": "auto",
+      "label": "Mức chi tiết khi đọc ảnh",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Tự động"
+        },
+        {
+          "value": "high",
+          "label": "Chi tiết cao"
+        },
+        {
+          "value": "low",
+          "label": "Nhanh, tiết kiệm"
+        }
+      ]
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 35,
+  "timeout_ms": 1000,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "image_reader.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 35,
+      "timeout_ms": 1000,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:vision"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

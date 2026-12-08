@@ -1,0 +1,49 @@
+{
+  "code": "auto_language",
+  "name": "Tự nhận diện ngôn ngữ",
+  "description": "AI phân tích tin nhắn và tên khách để chọn đúng ngôn ngữ trả lời cho từng hội thoại, và tự đổi khi khách đổi ngôn ngữ. Ví dụ khách nói 'hello' nhưng tên là Bùi Quốc An thì trả lời tiếng Việt.",
+  "icon": "languages",
+  "group": "ai",
+  "kind": "ai",
+  "order": 17,
+  "default_enabled": false,
+  "config_schema": {
+    "use_name": {
+      "type": "bool",
+      "default": true,
+      "label": "Dùng tên khách để suy luận ngôn ngữ"
+    },
+    "recheck_turns": {
+      "type": "int",
+      "default": 3,
+      "min": 1,
+      "max": 20,
+      "label": "Kiểm tra lại ngôn ngữ sau mỗi N tin khách"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 30,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "auto_language.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 30,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

@@ -1,0 +1,59 @@
+{
+  "code": "lead_insight",
+  "name": "Phân tích khách hàng",
+  "description": "AI đọc tối đa số tin gần nhất cùng bản tóm tắt hội thoại để đánh giá khách: nhóm khách, điểm tiềm năng ra đơn, ngôn ngữ, giọng điệu, mức độ chú ý, hành vi và gợi ý hành động. Bật ở đây để cho phép tính năng, sau đó bật riêng cho từng khách ở ô \"Phân tích\" trong hộp thư.",
+  "icon": "sparkles",
+  "group": "ai",
+  "kind": "ai",
+  "order": 27,
+  "default_enabled": false,
+  "config_schema": {
+    "message_window": {
+      "type": "int",
+      "default": 30,
+      "min": 5,
+      "max": 60,
+      "label": "Số tin gần nhất để phân tích"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go+ai",
+  "hooks": [
+    "timer.tick",
+    "ai.auxiliary"
+  ],
+  "priority": 30,
+  "timeout_ms": 30000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "lead_insight.timer.tick",
+      "runtime": "go",
+      "hook": "timer.tick",
+      "priority": 30,
+      "timeout_ms": 200,
+      "failure_policy": "retry",
+      "capabilities": [
+        "timer:read"
+      ]
+    },
+    {
+      "id": "lead_insight.ai.auxiliary",
+      "runtime": "ai",
+      "hook": "ai.auxiliary",
+      "priority": 30,
+      "timeout_ms": 30000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "ai:generate"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db",
+    "ai_call"
+  ]
+}

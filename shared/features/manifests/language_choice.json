@@ -1,0 +1,36 @@
+{
+  "code": "language_choice",
+  "name": "Hỏi chọn ngôn ngữ",
+  "description": "Lần đầu khách nhắn, bot hỏi khách chọn ngôn ngữ (Tiếng Việt / English) trước khi các plugin khác tư vấn. Sau khi khách chọn, bot trả lời đúng ngôn ngữ đó.",
+  "icon": "languages",
+  "group": "ai",
+  "kind": "ai",
+  "order": 14,
+  "default_enabled": false,
+  "config_schema": {},
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 1,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "language_choice.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 1,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

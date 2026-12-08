@@ -1,0 +1,88 @@
+{
+  "code": "language_lock",
+  "name": "Giới hạn ngôn ngữ",
+  "description": "AI chỉ trả lời khách đúng bằng ngôn ngữ đã chọn. Khách nhắn ngôn ngữ khác thì bot vẫn trả lời bằng tiếng Việt.",
+  "icon": "languages",
+  "group": "ai",
+  "kind": "ai",
+  "order": 15,
+  "default_enabled": false,
+  "config_schema": {
+    "language": {
+      "type": "select",
+      "default": "vi",
+      "label": "Ngôn ngữ trả lời",
+      "options": [
+        {
+          "value": "vi",
+          "label": "Tiếng Việt"
+        },
+        {
+          "value": "en",
+          "label": "Tiếng Anh"
+        },
+        {
+          "value": "zh",
+          "label": "Tiếng Trung"
+        },
+        {
+          "value": "ko",
+          "label": "Tiếng Hàn"
+        },
+        {
+          "value": "ja",
+          "label": "Tiếng Nhật"
+        },
+        {
+          "value": "fr",
+          "label": "Tiếng Pháp"
+        },
+        {
+          "value": "es",
+          "label": "Tiếng Tây Ban Nha"
+        },
+        {
+          "value": "th",
+          "label": "Tiếng Thái"
+        },
+        {
+          "value": "ru",
+          "label": "Tiếng Nga"
+        },
+        {
+          "value": "id",
+          "label": "Tiếng Indonesia"
+        },
+        {
+          "value": "ms",
+          "label": "Tiếng Mã Lai"
+        }
+      ]
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 20,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "language_lock.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 20,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

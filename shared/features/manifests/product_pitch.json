@@ -1,0 +1,48 @@
+{
+  "code": "product_pitch",
+  "name": "Gửi sản phẩm ở tin đầu",
+  "description": "Trong tin nhắn đầu tiên cho khách mới, bot chào kèm luôn sản phẩm/dịch vụ thay vì chỉ chào rồi chờ khách hỏi.",
+  "icon": "package-plus",
+  "group": "ai",
+  "order": 10,
+  "default_enabled": false,
+  "config_schema": {
+    "max_products": {
+      "type": "int",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "label": "Số sản phẩm gửi kèm"
+    },
+    "intro_text": {
+      "type": "text",
+      "default": "",
+      "label": "Câu mở đầu (để trống = mặc định)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.post_reply"
+  ],
+  "priority": 5,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "product_pitch.ai.post_reply",
+      "runtime": "ai",
+      "hook": "ai.post_reply",
+      "priority": 5,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

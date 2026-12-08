@@ -1,0 +1,16 @@
+{
+  "id": "messenger_main",
+  "name": "Messenger Bot",
+  "platform": "messenger",
+  "transport": "graph",
+  "enabled": true,
+  "template_mode": "messenger",
+  "public_url": "http://127.0.0.1:5400",
+  "local_url": "http://127.0.0.1:5400/fb/webhook",
+  "ports": {
+    "public": 5400,
+    "send": 5401,
+    "bot_api": 5402,
+    "admin": 5403
+  }
+}

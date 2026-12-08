@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hộp thư Zalo</title>
+    <link rel="stylesheet" href="/styles.css?v=7" />
+  </head>
+  <body class="app-loading">
+    <div class="startup-loading" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <strong>Đang tải hộp thư Zalo...</strong>
+    </div>
+
+    <main id="appShell" class="app-shell">
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <div>
+            <h1>Quản lý Zalo</h1>
+            <p class="connection-line">
+              <span id="statusDot" class="status-dot"></span>
+              <span id="connectionState">Đang kết nối...</span>
+            </p>
+          </div>
+          <button id="refreshButton" class="icon-button" type="button" title="Làm mới" aria-label="Làm mới">↻</button>
+        </header>
+
+        <div class="account-row dashboard-controls">
+          <div id="accountAvatar" class="avatar avatar-small">Z</div>
+          <div class="account-copy">
+            <strong id="accountName">Tài khoản Zalo</strong>
+            <span id="accountHandle">Đang tải thông tin</span>
+          </div>
+          <span id="listenerBadge" class="listener-badge">ĐANG KẾT NỐI</span>
+          <div id="accountActions" class="account-actions" hidden>
+            <button id="manageUsersButton" class="account-icon-button" type="button" title="Quản lý tài khoản" aria-label="Quản lý tài khoản" hidden>&#128101;</button>
+            <button id="changePasswordButton" class="account-icon-button" type="button" title="Đổi mật khẩu" aria-label="Đổi mật khẩu">✎</button>
+            <button id="logoutButton" class="account-icon-button" type="button" title="Đăng xuất" aria-label="Đăng xuất">⏻</button>
+          </div>
+        </div>
+
+        <section class="ai-control-panel dashboard-controls" aria-label="Điều khiển AI">
+          <div class="control-heading">
+            <strong>Điều khiển AI</strong>
+            <small>Cài đặt tự động trả lời cho khách hàng</small>
+          </div>
+          <label class="ai-control-item" for="globalAiToggle">
+            <span><strong>AI mặc định cho khách mới</strong><small>Mọi khách mới nhắn sẽ được AI chăm sóc.</small></span>
+            <span class="control-action">
+              <span id="globalAiState" class="control-state" data-tone="loading">Đang tải...</span>
+              <input id="globalAiToggle" type="checkbox" role="switch" disabled />
+            </span>
+          </label>
+          <label class="ai-control-item" for="nightModeToggle">
+            <span><strong>Chặn báo giá ban đêm</strong><small>Áp dụng quy tắc ngoài khung giờ làm việc.</small></span>
+            <span class="control-action">
+              <span id="nightModeState" class="control-state" data-tone="loading">Đang tải...</span>
+              <input id="nightModeToggle" type="checkbox" role="switch" disabled />
+            </span>
+          </label>
+        </section>
+
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Tìm tên hoặc nội dung..." autocomplete="off" />
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Lọc hội thoại">
+          <button class="filter-tab active" type="button" data-filter="all">Tất cả</button>
+          <button class="filter-tab" type="button" data-filter="user">Cá nhân</button>
+          <button class="filter-tab" type="button" data-filter="group">Nhóm</button>
+        </div>
+
+        <section class="bulk-ai-panel" aria-label="Thao tác AI hàng loạt">
+          <div class="bulk-selection-row">
+            <label for="selectAllContacts">
+              <input id="selectAllContacts" type="checkbox" />
+              <span>Chọn tất cả</span>
+            </label>
+            <strong id="selectedContactCount">0 đã chọn</strong>
+            <button id="clearContactSelection" class="bulk-clear-button" type="button" title="Bỏ chọn tất cả" aria-label="Bỏ chọn tất cả" disabled>×</button>
+          </div>
+          <div class="bulk-command-row">
+            <select id="bulkAiAction" aria-label="Chọn thao tác AI">
+              <option value="">Chọn thao tác...</option>
+              <option value="enable_ai">Bật AI riêng</option>
+              <option value="disable_ai">Tắt AI riêng</option>
+              <option value="hard_block">Chặn AI hoàn toàn</option>
+              <option value="hard_unblock">Bỏ chặn AI</option>
+            </select>
+            <button id="executeBulkAi" type="button" disabled>Thực thi</button>
+          </div>
+        </section>
+
+        <div class="list-heading">
+          <span>Hội thoại</span>
+          <span id="conversationCount">0</span>
+        </div>
+
+        <div id="contactList" class="conversation-list" aria-live="polite"></div>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <button id="backButton" class="icon-button back-button" type="button" title="Quay lại" aria-label="Quay lại">‹</button>
+          <div id="chatAvatar" class="avatar">?</div>
+          <div class="chat-title">
+            <h2 id="chatName">Chọn một cuộc trò chuyện</h2>
+            <p id="chatHandle">Tin nhắn được đồng bộ trực tiếp từ ZaloJS</p>
+          </div>
+          <span id="conversationLoading" class="inline-loading" hidden>Đang tải...</span>
+          <div id="contactAiControl" class="contact-ai-controls" hidden>
+            <label title="Bật hoặc tắt AI riêng cho khách này">
+              <span>AI</span>
+              <input id="contactAiToggle" type="checkbox" role="switch" disabled />
+            </label>
+            <label class="danger-switch" title="Chặn AI hoàn toàn cho khách này">
+              <span>Chặn AI</span>
+              <input id="hardBlockToggle" type="checkbox" role="switch" disabled />
+            </label>
+          </div>
+        </header>
+
+        <section id="qrPanel" class="qr-panel" hidden>
+          <strong>Quét QR để đăng nhập Zalo</strong>
+          <span>Mở Zalo trên điện thoại và quét mã này. Hộp thư sẽ tự kết nối sau khi đăng nhập.</span>
+          <img id="qrImage" alt="Mã QR đăng nhập Zalo" />
+        </section>
+
+        <div id="messageList" class="message-list" tabindex="0">
+          <div class="empty-state">
+            <div class="empty-mark">ZL</div>
+            <strong>Hộp thư Zalo</strong>
+            <span>Chọn một người hoặc nhóm ở danh sách bên trái.</span>
+          </div>
+        </div>
+
+        <form id="composer" class="composer">
+          <input id="imageInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" hidden />
+          <button id="attachImageButton" class="attach-image-button" type="button"
+                  title="Chọn ảnh hoặc tài liệu" aria-label="Đính kèm tệp" disabled>📎</button>
+          <div class="composer-main">
+            <div id="imageDraft" class="image-draft" hidden>
+              <img id="imageDraftPreview" alt="Tệp sắp gửi" />
+              <span id="imageDraftName" class="image-draft-name"></span>
+              <button id="clearImageButton" class="clear-image-button" type="button"
+                      title="Bỏ tệp" aria-label="Bỏ tệp">×</button>
+            </div>
+            <textarea id="messageInput" rows="1" placeholder="Chọn hội thoại để nhắn tin" disabled></textarea>
+          </div>
+          <button id="sendButton" class="send-button" type="submit" title="Gửi tin nhắn" aria-label="Gửi tin nhắn" disabled>➤</button>
+          <span class="composer-hint">Enter để gửi, Shift+Enter để xuống dòng</span>
+        </form>
+      </section>
+    </main>
+
+    <div id="mediaViewer" class="media-viewer hidden" aria-hidden="true">
+      <header class="viewer-toolbar">
+        <strong>Xem ảnh</strong>
+        <div class="viewer-actions">
+          <button id="viewerFitButton" class="viewer-button active" type="button">Vừa khung</button>
+          <button id="viewerActualButton" class="viewer-button" type="button">100%</button>
+          <button id="mediaViewerClose" class="viewer-close" type="button" title="Đóng" aria-label="Đóng">×</button>
+        </div>
+      </header>
+      <div id="viewerScroll" class="viewer-scroll fit">
+        <img id="mediaViewerImage" class="viewer-image fit" alt="" />
+      </div>
+    </div>
+
+    <div id="messageContextMenu" class="message-context-menu" role="menu" hidden>
+      <button id="recallMessageButton" type="button" role="menuitem">Thu hồi tin nhắn</button>
+    </div>
+
+    <dialog id="passwordDialog" class="account-dialog password-dialog">
+      <form id="passwordForm" method="dialog">
+        <header>
+          <h2>Đổi mật khẩu</h2>
+          <button id="closePasswordDialog" class="account-icon-button" type="button" title="Đóng" aria-label="Đóng">×</button>
+        </header>
+        <label for="currentPassword">Mật khẩu hiện tại</label>
+        <input id="currentPassword" type="password" autocomplete="current-password" required />
+        <label for="newPassword">Mật khẩu mới</label>
+        <input id="newPassword" type="password" autocomplete="new-password" required />
+        <div id="passwordError" class="dialog-error" role="alert"></div>
+        <footer>
+          <button id="cancelPasswordChange" type="button">Hủy</button>
+          <button id="savePasswordButton" type="submit">Lưu mật khẩu</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="usersDialog" class="account-dialog users-dialog">
+      <form id="userForm">
+        <header>
+          <div>
+            <h2>Quản lý tài khoản</h2>
+            <p>Tài khoản dùng chung để đăng nhập trang quản lý Zalo và WhatsApp.</p>
+          </div>
+          <button id="closeUsersDialog" class="account-icon-button" type="button" title="Đóng" aria-label="Đóng">×</button>
+        </header>
+        <div id="usersList" class="users-list" aria-live="polite"></div>
+        <h3>Tạo tài khoản mới</h3>
+        <label for="newUsername">Tên tài khoản</label>
+        <input id="newUsername" autocomplete="off" required />
+        <label for="newDisplayName">Tên hiển thị</label>
+        <input id="newDisplayName" autocomplete="name" required />
+        <label for="newUserPassword">Mật khẩu</label>
+        <input id="newUserPassword" type="password" autocomplete="new-password" required />
+        <label for="newUserRole">Loại tài khoản</label>
+        <select id="newUserRole" required>
+          <option value="staff">Nhân viên</option>
+          <option value="viewer">Tài khoản xem</option>
+          <option value="admin">Quản trị viên</option>
+        </select>
+        <div id="usersError" class="dialog-error" role="alert"></div>
+        <footer>
+          <button type="submit" class="primary-dialog-button">Tạo tài khoản</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="adminPasswordDialog" class="account-dialog password-dialog">
+      <form id="adminPasswordForm">
+        <header>
+          <div>
+            <h2>Đặt mật khẩu mới</h2>
+            <p id="adminPasswordAccount"></p>
+          </div>
+          <button id="closeAdminPasswordDialog" class="account-icon-button" type="button" title="Đóng" aria-label="Đóng">×</button>
+        </header>
+        <input id="adminPasswordUsername" type="hidden" />
+        <label for="adminNewPassword">Mật khẩu mới</label>
+        <input id="adminNewPassword" type="password" autocomplete="new-password" required />
+        <div id="adminPasswordError" class="dialog-error" role="alert"></div>
+        <footer>
+          <button type="submit" class="primary-dialog-button">Lưu mật khẩu</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script type="module" src="/app.js?v=8"></script>
+  </body>
+</html>

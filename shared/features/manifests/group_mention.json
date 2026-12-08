@@ -1,0 +1,46 @@
+{
+  "code": "group_mention",
+  "name": "Chỉ trả lời khi được nhắc trong nhóm",
+  "description": "Trong nhóm, bot chỉ phản hồi khi tin nhắn có nhắc tên bot (ví dụ @TênBot). Mặc định tắt để không đổi hành vi các nhóm hiện có.",
+  "icon": "at-sign",
+  "group": "ai",
+  "order": 65,
+  "default_enabled": false,
+  "config_schema": {
+    "require_at": {
+      "type": "bool",
+      "default": true,
+      "label": "Bắt buộc có @tên bot"
+    }
+  },
+  "kind": "code",
+  "runtime": "go",
+  "hooks": [
+    "inbound.pre_ai"
+  ],
+  "priority": 5,
+  "platforms": [
+    "whatsapp",
+    "zalo",
+    "messenger"
+  ],
+  "failure_policy": "stop",
+  "timeout_ms": 200,
+  "api_version": 1,
+  "config_version": 1,
+  "bindings": [
+    {
+      "id": "group_mention.inbound.pre_ai",
+      "runtime": "go",
+      "hook": "inbound.pre_ai",
+      "priority": 5,
+      "timeout_ms": 200,
+      "failure_policy": "stop",
+      "capabilities": [
+        "event:read"
+      ]
+    }
+  ],
+  "idempotent": true,
+  "side_effects": []
+}

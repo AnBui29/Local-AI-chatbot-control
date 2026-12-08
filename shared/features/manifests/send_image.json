@@ -1,0 +1,54 @@
+{
+  "code": "send_image",
+  "name": "Gửi ảnh sản phẩm",
+  "description": "AI tự gửi ảnh của sản phẩm khi khách hỏi hoặc nhắc tới sản phẩm đó. Ảnh được thêm ở phần Huấn luyện của từng sản phẩm.",
+  "icon": "image",
+  "group": "ai",
+  "kind": "code",
+  "order": 22,
+  "default_enabled": false,
+  "config_schema": {
+    "max_images": {
+      "type": "int",
+      "default": 2,
+      "min": 1,
+      "max": 6,
+      "label": "Số ảnh tối đa mỗi sản phẩm"
+    },
+    "delay_seconds": {
+      "type": "int",
+      "default": 2,
+      "min": 0,
+      "max": 30,
+      "label": "Chờ trước khi gửi ảnh (giây)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go",
+  "hooks": [
+    "ai.post_reply"
+  ],
+  "priority": 50,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "send_image.ai.post_reply",
+      "runtime": "go",
+      "hook": "ai.post_reply",
+      "priority": 50,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "plan:apply"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db",
+    "send"
+  ]
+}

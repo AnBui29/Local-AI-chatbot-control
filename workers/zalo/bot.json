@@ -1,0 +1,15 @@
+{
+  "id": "bot_chu_tho",
+  "name": "Bot chu tho",
+  "transport": "zca-js",
+  "public_url": "http://127.0.0.1:5000",
+  "enabled": false,
+  "ai_message_quota": 311,
+  "template_mode": "legacy",
+  "ports": {
+    "public": 5000,
+    "send": 5001,
+    "bot_api": 5002,
+    "admin": 5003
+  }
+}

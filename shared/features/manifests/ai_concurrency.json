@@ -1,0 +1,46 @@
+{
+  "code": "ai_concurrency",
+  "name": "Giới hạn luồng chat",
+  "description": "Chỉ trả lời tối đa 4 khách cùng lúc để tránh quá tải. Gói Khởi đầu mở 1 luồng; gói Tăng tốc và Quy mô mở tới 4 luồng. Khách vượt số lượng sẽ vào hàng chờ và được chăm ngay khi có slot trống, theo thứ tự đến trước.",
+  "icon": "gauge",
+  "group": "system",
+  "kind": "code",
+  "order": 16,
+  "default_enabled": true,
+  "always_on": true,
+  "config_schema": {
+    "max_concurrent": {
+      "type": "int",
+      "style": "segmented",
+      "default": 4,
+      "min": 1,
+      "max": 4,
+      "label": "Số luồng AI xử lý cùng lúc"
+    }
+  },
+  "api_version": 1,
+  "config_version": 2,
+  "runtime": "go",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 5,
+  "timeout_ms": 1000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "ai_concurrency.ai.pre_prompt",
+      "runtime": "go",
+      "hook": "ai.pre_prompt",
+      "priority": 5,
+      "timeout_ms": 1000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "state:read"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

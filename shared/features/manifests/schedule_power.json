@@ -1,0 +1,49 @@
+{
+  "code": "schedule_power",
+  "name": "Tự động tắt/bật bot theo giờ",
+  "description": "Hẹn giờ tắt hẳn bot và bật lại theo giờ Việt Nam (GMT+7). Tới giờ tắt bot dừng hoàn toàn, tới giờ bật bot chạy lại. Quyền cao nhất, áp dụng cho cả bot đang chạy.",
+  "icon": "power",
+  "group": "system",
+  "kind": "code",
+  "order": 5,
+  "default_enabled": false,
+  "config_schema": {
+    "on_time": {
+      "type": "time",
+      "default": "07:00",
+      "label": "Giờ bật bot (HH:MM)"
+    },
+    "off_time": {
+      "type": "time",
+      "default": "22:00",
+      "label": "Giờ tắt bot (HH:MM)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go",
+  "hooks": [
+    "timer.tick"
+  ],
+  "priority": 10,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "schedule_power.timer.tick",
+      "runtime": "go",
+      "hook": "timer.tick",
+      "priority": 10,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "timer:read"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db"
+  ]
+}

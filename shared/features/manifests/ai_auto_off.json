@@ -1,0 +1,62 @@
+{
+  "code": "ai_auto_off",
+  "name": "Tự tắt AI khi chat linh tinh",
+  "description": "Nhận diện khách nhắn linh tinh (off-topic) quá số lần cho phép trong cửa sổ thời gian, tự tắt AI cho riêng khách đó. Khi tắt plugin, khách nhắn linh tinh thoải mái AI vẫn trả lời.",
+  "icon": "message-circle-off",
+  "group": "ai",
+  "order": 20,
+  "default_enabled": false,
+  "config_schema": {
+    "threshold": {
+      "type": "int",
+      "default": 3,
+      "min": 1,
+      "max": 20,
+      "label": "Số lần linh tinh để tắt"
+    },
+    "window_minutes": {
+      "type": "int",
+      "default": 60,
+      "min": 1,
+      "max": 1440,
+      "label": "Cửa sổ thời gian (phút)"
+    },
+    "use_ai_classify": {
+      "type": "bool",
+      "default": true,
+      "label": "Dùng AI phân loại (tắt = chỉ dùng từ khóa)"
+    },
+    "extra_words": {
+      "type": "text",
+      "default": "",
+      "label": "Từ khóa linh tinh thêm (ngăn cách bằng dấu phẩy)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "inbound.pre_ai"
+  ],
+  "priority": 30,
+  "timeout_ms": 2000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "ai_auto_off.inbound.pre_ai",
+      "runtime": "ai",
+      "hook": "inbound.pre_ai",
+      "priority": 30,
+      "timeout_ms": 2000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "event:read"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db"
+  ]
+}

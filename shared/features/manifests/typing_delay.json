@@ -1,0 +1,65 @@
+{
+  "code": "typing_delay",
+  "name": "Giả lập đang gõ",
+  "description": "Giả lập thời gian gõ trước khi gửi: tin càng dài thì chờ càng lâu (giống người thật đang nhập), có giới hạn tối thiểu/tối đa.",
+  "icon": "hourglass",
+  "group": "ai",
+  "kind": "code",
+  "order": 72,
+  "default_enabled": false,
+  "config_schema": {
+    "base_ms": {
+      "type": "int",
+      "default": 300,
+      "min": 0,
+      "max": 3000,
+      "label": "Chờ cơ bản (ms)"
+    },
+    "per_char_ms": {
+      "type": "int",
+      "default": 18,
+      "min": 0,
+      "max": 200,
+      "label": "Cộng thêm mỗi ký tự (ms)"
+    },
+    "min_ms": {
+      "type": "int",
+      "default": 500,
+      "min": 0,
+      "max": 10000,
+      "label": "Chờ tối thiểu (ms)"
+    },
+    "max_ms": {
+      "type": "int",
+      "default": 5000,
+      "min": 1000,
+      "max": 30000,
+      "label": "Chờ tối đa (ms)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go",
+  "hooks": [
+    "outbound.pre_send"
+  ],
+  "priority": 10,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "typing_delay.outbound.pre_send",
+      "runtime": "go",
+      "hook": "outbound.pre_send",
+      "priority": 10,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "plan:apply"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

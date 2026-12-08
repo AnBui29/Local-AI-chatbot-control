@@ -1,0 +1,67 @@
+{
+  "code": "chat_summary",
+  "name": "Tóm tắt hội thoại",
+  "description": "Ghi nhớ và tóm tắt hội thoại theo từng đoạn (mặc định 30 tin). Đủ 30 tin mới thì gộp với bản tóm tắt cũ và tóm tắt lại, để bot nhớ mạch trò chuyện dài mà không cần gửi lại toàn bộ lịch sử.",
+  "icon": "scroll-text",
+  "group": "ai",
+  "kind": "ai",
+  "order": 26,
+  "default_enabled": false,
+  "recommended": true,
+  "config_schema": {
+    "window": {
+      "type": "int",
+      "default": 30,
+      "min": 5,
+      "max": 200,
+      "label": "Số tin mỗi đoạn tóm tắt"
+    },
+    "max_chars": {
+      "type": "int",
+      "default": 1500,
+      "min": 300,
+      "max": 6000,
+      "label": "Độ dài tóm tắt tối đa (ký tự)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go+ai",
+  "hooks": [
+    "ai.post_reply",
+    "ai.auxiliary"
+  ],
+  "priority": 60,
+  "timeout_ms": 30000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "chat_summary.ai.post_reply",
+      "runtime": "go",
+      "hook": "ai.post_reply",
+      "priority": 60,
+      "timeout_ms": 200,
+      "failure_policy": "retry",
+      "capabilities": [
+        "plan:apply"
+      ]
+    },
+    {
+      "id": "chat_summary.ai.auxiliary",
+      "runtime": "ai",
+      "hook": "ai.auxiliary",
+      "priority": 60,
+      "timeout_ms": 30000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "ai:generate"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db",
+    "ai_call"
+  ]
+}

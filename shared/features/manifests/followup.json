@@ -1,0 +1,74 @@
+{
+  "code": "followup",
+  "name": "Theo đuổi khách im lặng",
+  "description": "Khi khách ngừng trả lời quá N phút, AI tự nhắc lại một tin ngắn dựa trên lịch sử trò chuyện để khơi gợi sự tò mò, tối đa K lần cho mỗi lần khách im lặng.",
+  "icon": "alarm-clock",
+  "group": "ai",
+  "kind": "code",
+  "order": 65,
+  "default_enabled": false,
+  "config_schema": {
+    "idle_minutes": {
+      "type": "int",
+      "default": 5,
+      "min": 1,
+      "max": 1440,
+      "label": "Khách im lặng bao nhiêu phút thì nhắc"
+    },
+    "max_followups": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 5,
+      "label": "Số lần nhắc tối đa"
+    },
+    "min_gap_minutes": {
+      "type": "int",
+      "default": 60,
+      "min": 5,
+      "max": 1440,
+      "label": "Khoảng cách tối thiểu giữa 2 lần nhắc (phút)"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "go+ai",
+  "hooks": [
+    "timer.tick",
+    "ai.auxiliary"
+  ],
+  "priority": 20,
+  "timeout_ms": 10000,
+  "failure_policy": "retry",
+  "bindings": [
+    {
+      "id": "followup.timer.tick",
+      "runtime": "go",
+      "hook": "timer.tick",
+      "priority": 20,
+      "timeout_ms": 200,
+      "failure_policy": "retry",
+      "capabilities": [
+        "timer:read"
+      ]
+    },
+    {
+      "id": "followup.ai.auxiliary",
+      "runtime": "ai",
+      "hook": "ai.auxiliary",
+      "priority": 20,
+      "timeout_ms": 10000,
+      "failure_policy": "retry",
+      "capabilities": [
+        "ai:generate"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db",
+    "send",
+    "ai_call"
+  ]
+}

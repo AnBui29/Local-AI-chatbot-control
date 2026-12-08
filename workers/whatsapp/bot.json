@@ -1,0 +1,15 @@
+{
+  "id": "whatsapp_main",
+  "name": "WhatsApp Bot",
+  "platform": "whatsapp",
+  "enabled": true,
+  "ai_message_quota": 683,
+  "template_mode": "whatsapp",
+  "public_url": "http://127.0.0.1:5100/chat/",
+  "ports": {
+    "public": 5100,
+    "send": 5101,
+    "bot_api": 5102,
+    "admin": 5103
+  }
+}

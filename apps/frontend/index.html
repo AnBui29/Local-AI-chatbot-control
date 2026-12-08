@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bot Control Plane</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/fonts.css" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/app.css" />
+    <link rel="stylesheet" href="/styles/fluent.css?v=20261127m1" />
+    <link rel="stylesheet" href="/styles/workspace.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#view">Bỏ qua đến nội dung chính</a>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+        <div class="brand">
+          <span class="brand-mark" id="brand-mark"></span>
+          <span>Bot Control Plane</span>
+        </div>
+        <nav class="nav" id="nav"></nav>
+        <div class="sidebar-foot">
+          <span class="dot" id="realtime-dot"></span>
+          <span id="realtime-label">Đang kết nối…</span>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar">
+          <button
+            class="btn icon tool-btn menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            title="Mở menu điều hướng"
+          ></button>
+          <div class="topbar-title">
+            <h1 class="page-title" id="page-title">Tổng quan</h1>
+            <p class="page-desc hidden" id="page-desc"></p>
+          </div>
+          <div class="topbar-spacer"></div>
+          <button
+            class="btn icon tool-btn"
+            id="theme-toggle"
+            type="button"
+            title="Đổi giao diện sáng/tối"
+            aria-label="Đổi giao diện sáng/tối"
+          ></button>
+          <button
+            class="btn icon tool-btn lang-toggle"
+            id="lang-toggle"
+            type="button"
+            title="Đổi ngôn ngữ"
+            aria-label="Đổi ngôn ngữ"
+          ></button>
+          <span class="updated-at" id="updated-at"></span>
+          <button
+            class="btn icon tool-btn"
+            id="refresh-btn"
+            type="button"
+            title="Làm mới dữ liệu"
+            aria-label="Làm mới dữ liệu"
+          ></button>
+          <button
+            class="btn license-chip hidden"
+            id="license-chip"
+            type="button"
+            title="Bản quyền & token"
+            aria-label="Bản quyền và số token còn lại"
+          >
+            <span class="license-chip-plan" id="license-plan"></span>
+            <span class="license-chip-token" id="license-token"></span>
+          </button>
+          <button
+            class="btn account-chip hidden"
+            id="account-btn"
+            type="button"
+            title="Cài đặt"
+            aria-label="Cài đặt"
+          >
+            <svg class="account-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+            <span class="account-name" id="account-name"></span>
+            <span class="role-badge" id="role-badge"></span>
+          </button>
+          <div class="topbar-action" id="topbar-action"></div>
+        </header>
+
+        <div id="banner" class="banner-region" aria-live="polite"></div>
+
+        <main class="content" id="view" tabindex="-1">
+          <section class="panel"><div class="panel-body"><p class="muted">Đang tải dữ liệu…</p></div></section>
+        </main>
+      </div>
+    </div>
+
+    <div id="overlay"></div>
+
+    <div class="sr-only" aria-live="polite" id="live-polite"></div>
+    <div class="sr-only" aria-live="assertive" id="live-assertive"></div>
+
+<script src="/vendor/lucide.js"></script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/icons.js"></script>
+<script src="/i18n.js"></script>
+<script src="/chat/chat-config.js"></script>
+<script src="/chat/chat-cache.js"></script>
+  <script src="/app.js"></script>
+  </body>
+</html>

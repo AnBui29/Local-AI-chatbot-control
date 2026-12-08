@@ -1,0 +1,60 @@
+{
+  "code": "customer_addressing",
+  "name": "Xưng hô theo tên và giới tính",
+  "description": "Lấy tên và ảnh đại diện của khách, cho AI nhận diện giới tính một lần, lưu vào hồ sơ khách hàng và xưng hô bằng tên riêng thay vì cả họ tên. Ưu tiên cách xưng hô khách đã ghi trong ghi chú hoặc tóm tắt hội thoại. Áp dụng cho mọi bot của cùng chủ tài khoản.",
+  "icon": "user",
+  "group": "ai",
+  "kind": "ai",
+  "order": 19,
+  "default_enabled": true,
+  "config_schema": {
+    "use_avatar": {
+      "type": "bool",
+      "default": true,
+      "label": "Dùng ảnh đại diện để nhận diện giới tính"
+    },
+    "fallback": {
+      "type": "select",
+      "default": "ban",
+      "label": "Cách xưng hô khi chưa rõ giới tính",
+      "options": [
+        {
+          "value": "ban",
+          "label": "bạn + tên"
+        },
+        {
+          "value": "anh_chi",
+          "label": "anh/chị + tên"
+        }
+      ]
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 25,
+  "timeout_ms": 15000,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "customer_addressing.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 25,
+      "timeout_ms": 15000,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": [
+    "db",
+    "ai_call"
+  ]
+}

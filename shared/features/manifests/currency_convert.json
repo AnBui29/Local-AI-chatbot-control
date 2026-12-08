@@ -1,0 +1,49 @@
+{
+  "code": "currency_convert",
+  "name": "Quy đổi tiền tệ",
+  "description": "Tự quy đổi giá USD sang VND (và ngược lại) theo tỷ giá cấu hình, hiển thị cả hai loại tiền để khách dễ hình dung. Giá gốc trong bảng không đổi.",
+  "icon": "coins",
+  "group": "ai",
+  "kind": "code",
+  "order": 24,
+  "default_enabled": false,
+  "config_schema": {
+    "usd_to_vnd": {
+      "type": "int",
+      "default": 25000,
+      "min": 1000,
+      "max": 100000,
+      "label": "Tỷ giá (1 USD = ? VND)"
+    },
+    "show_both": {
+      "type": "bool",
+      "default": true,
+      "label": "Hiển thị cả hai loại tiền"
+    }
+  },
+  "api_version": 1,
+  "config_version": 1,
+  "runtime": "ai",
+  "hooks": [
+    "ai.pre_prompt"
+  ],
+  "priority": 50,
+  "timeout_ms": 200,
+  "failure_policy": "continue",
+  "bindings": [
+    {
+      "id": "currency_convert.ai.pre_prompt",
+      "runtime": "ai",
+      "hook": "ai.pre_prompt",
+      "priority": 50,
+      "timeout_ms": 200,
+      "failure_policy": "continue",
+      "capabilities": [
+        "ai:transform"
+      ]
+    }
+  ],
+  "platforms": [],
+  "idempotent": true,
+  "side_effects": []
+}

@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "sharp": "^0.35.3",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zca-js": "^2.2.0"
+  }
+}
